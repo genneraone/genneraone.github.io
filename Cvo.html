@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>Notas - CVO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 1 u = 1/1080 da largura da tela (mesma base dos prints) */
+:root{--u:.0925926vw}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;padding:0;background:#fff}
+body{
+  font-family:'Poppins',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color:#555;
+  padding-bottom:calc(330*var(--u));
+}
+body.travado{overflow:hidden}
+
+/* HEADER: fluxo normal, rola junto com a página */
+header{
+  position:relative;
+  height:calc(158*var(--u));
+  background:#2563eb;
+  color:#fff;
+}
+header .sym{position:absolute;left:calc(400*var(--u));top:calc(11*var(--u));width:calc(115*var(--u));height:calc(112*var(--u));display:block}
+header .top{position:absolute;left:calc(528*var(--u));width:calc(154*var(--u));top:calc(16*var(--u));text-align:center;
+  font-size:calc(15*var(--u));line-height:calc(18*var(--u));font-weight:700}
+header .cvo{position:absolute;left:calc(528*var(--u));width:calc(154*var(--u));top:calc(31*var(--u));height:calc(74*var(--u));text-align:center;
+  font-size:calc(74*var(--u));line-height:calc(74*var(--u));font-weight:800;letter-spacing:calc(-5*var(--u))}
+header .linha{position:absolute;left:calc(540*var(--u));top:calc(103*var(--u));width:calc(127*var(--u));border-top:calc(1.5*var(--u)) solid rgba(255,255,255,.75)}
+header .sub{position:absolute;left:calc(540*var(--u));width:calc(127*var(--u));top:calc(107*var(--u));text-align:center;
+  font-size:calc(9.4*var(--u));line-height:calc(14*var(--u));font-weight:600;white-space:nowrap}
+header .ic{position:absolute;display:block;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header .exp{left:calc(820*var(--u));top:calc(50*var(--u));width:calc(55*var(--u));height:calc(55*var(--u))}
+header .fil{left:calc(940*var(--u));top:calc(46*var(--u));width:calc(63*var(--u));height:calc(63*var(--u))}
+
+/* TÍTULO */
+.titulo{
+  margin:calc(88*var(--u)) 0 calc(50*var(--u)) calc(44*var(--u));
+  font-size:calc(67*var(--u));line-height:calc(90*var(--u));
+  font-weight:400;color:#2563eb;
+}
+
+/* MATÉRIAS */
+.materia{margin-bottom:calc(28*var(--u))}
+.materia h2{
+  margin:0 0 calc(26*var(--u)) calc(44*var(--u));
+  font-size:calc(45.5*var(--u));line-height:calc(60*var(--u));
+  font-weight:400;color:#2563eb;text-transform:uppercase;
+}
+.notas{
+  display:flex;gap:calc(23*var(--u));
+  overflow-x:auto;
+  padding:0 calc(45*var(--u));
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.notas::-webkit-scrollbar{display:none}
+.cartao{
+  flex:0 0 calc(315*var(--u));height:calc(214*var(--u));
+  background:#f4f4f4;border-radius:calc(24*var(--u));
+  position:relative;cursor:pointer;
+}
+.bimestre{
+  position:absolute;left:0;right:0;top:calc(25*var(--u));
+  text-align:center;white-space:nowrap;
+  font-size:calc(37*var(--u));line-height:calc(50*var(--u));
+  font-weight:500;color:#6e6e6e;
+}
+.valor{
+  position:absolute;left:0;right:0;top:calc(106*var(--u));
+  text-align:center;
+  font-size:calc(66*var(--u));line-height:calc(80*var(--u));
+  font-weight:600;color:#555;
+}
+.valor.sem-nota{top:calc(108*var(--u));font-size:calc(34*var(--u));font-weight:400;color:#8f8f8f}
+.seta{position:absolute;right:calc(33*var(--u));top:calc(136*var(--u));width:calc(14*var(--u));height:calc(24*var(--u))}
+.seta svg{display:block;width:100%;height:100%;stroke:#9a9a9a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* TELA DE DETALHE */
+.tela{
+  display:none;
+  position:fixed;inset:0;z-index:5;
+  background:#fff;overflow:hidden;
+}
+.tela.aberta{display:block}
+.th{height:calc(158*var(--u));background:#2563eb;position:relative}
+.volta{
+  position:absolute;left:calc(31*var(--u));top:0;
+  width:calc(96*var(--u));height:calc(158*var(--u));
+  border:0;background:none;padding:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.volta svg{width:calc(48*var(--u));height:calc(48*var(--u));stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tela .abs{position:absolute;white-space:nowrap}
+.d-mat{left:calc(44*var(--u));right:calc(44*var(--u));top:calc(246*var(--u));
+  font-size:calc(70*var(--u));line-height:calc(90*var(--u));font-weight:400;color:#2563eb;
+  overflow:hidden;text-overflow:ellipsis}
+.d-bim{left:calc(44*var(--u));top:calc(340*var(--u));
+  font-size:calc(45*var(--u));line-height:calc(60*var(--u));font-weight:400;color:#444}
+.d-peso{left:calc(402*var(--u));width:calc(200*var(--u));top:calc(455*var(--u));text-align:center;
+  font-size:calc(45*var(--u));line-height:calc(56*var(--u));color:#555}
+.d-nota{left:calc(627*var(--u));width:calc(200*var(--u));top:calc(455*var(--u));text-align:center;
+  font-size:calc(45*var(--u));line-height:calc(56*var(--u));color:#555}
+.d-max{left:calc(855*var(--u));top:calc(449*var(--u));
+  font-size:calc(45*var(--u));line-height:calc(57*var(--u));color:#a3a3a3}
+.d-linha{
+  left:calc(45*var(--u));width:calc(990*var(--u));top:calc(585*var(--u));height:calc(169*var(--u));
+  background:#f4f4f4;border-radius:calc(24*var(--u));white-space:normal;
+}
+.d-linha .rot{position:absolute;left:calc(46*var(--u));top:0;line-height:calc(169*var(--u));
+  font-size:calc(52*var(--u));color:#555}
+.d-linha .tr{position:absolute;width:calc(26*var(--u));height:calc(7*var(--u));top:calc(81*var(--u));border-radius:calc(3*var(--u))}
+.d-linha .tr1{left:calc(437*var(--u));background:#4a4a4a}
+.d-linha .tr2{left:calc(853*var(--u));background:#bdbdbd}
+.d-linha .val{position:absolute;left:calc(576*var(--u));width:calc(200*var(--u));top:0;text-align:center;
+  line-height:calc(169*var(--u));font-size:calc(60*var(--u));font-weight:600;color:#555}
+
+/* MENU INFERIOR */
+.menu{
+  position:fixed;z-index:10;
+  left:50%;transform:translateX(-50%);
+  bottom:calc(65*var(--u) + env(safe-area-inset-bottom,0px));
+  width:calc(878*var(--u));height:calc(202*var(--u));
+  background:#2563eb;border-radius:calc(101*var(--u));
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 calc(17*var(--u));
+}
+.item{
+  width:calc(169*var(--u));height:calc(169*var(--u));flex:0 0 calc(169*var(--u));
+  border:0;border-radius:50%;background:none;padding:0;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.item svg{width:calc(76*var(--u));height:calc(76*var(--u));stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.item.ativo{background:#fafafa;color:#1a1a1a}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="sym" viewBox="0 0 40 40" preserveAspectRatio="none">
+    <polygon points="20,2 38,20 20,38 2,20" fill="none" stroke="#2fb4ee" stroke-width="3.2" stroke-linejoin="round"/>
+    <polyline points="4,22 20,38" fill="none" stroke="#a6d230" stroke-width="3.2" stroke-linecap="round"/>
+    <polyline points="20,38 33,25" fill="none" stroke="#d4e23a" stroke-width="3.2" stroke-linecap="round"/>
+    <polygon points="20,10 30,20 20,30 10,20" fill="none" stroke="#2a8fe0" stroke-width="2.4" stroke-linejoin="round"/>
+    <polygon points="20,16 24,20 20,24 16,20" fill="none" stroke="#2fb4ee" stroke-width="2" stroke-linejoin="round"/>
+  </svg>
+  <span class="top">COLÉGIO</span>
+  <span class="cvo">CVO</span>
+  <span class="linha"></span>
+  <span class="sub">COLÉGIO VOVÓ OLÍVIA</span>
+  <svg class="ic exp" viewBox="0 0 24 24"><path d="M14 3h7v7"/><path d="M21 3l-8 8"/><path d="M10 21H3v-7"/><path d="M3 21l8-8"/></svg>
+  <svg class="ic fil" viewBox="0 0 24 24"><path d="M3 4h18l-7 9v7l-4-2v-5z"/></svg>
+</header>
+
+<div class="titulo">Notas</div>
+<main id="lista"></main>
+
+<!-- TELA DE DETALHE -->
+<div class="tela" id="tela">
+  <div class="th">
+    <button class="volta" id="volta" aria-label="Voltar">
+      <svg viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M11 5l-7 7 7 7"/></svg>
+    </button>
+  </div>
+  <div class="abs d-mat" id="dMat"></div>
+  <div class="abs d-bim" id="dBim"></div>
+  <div class="abs d-peso">Peso</div>
+  <div class="abs d-nota">Nota</div>
+  <div class="abs d-max">Nota<br>máxi…</div>
+  <div class="abs d-linha">
+    <span class="rot">Média</span>
+    <span class="tr tr1"></span>
+    <span class="val" id="dVal"></span>
+    <span class="tr tr2"></span>
+  </div>
+</div>
+
+<nav class="menu">
+  <button class="item ativo" aria-label="Favoritos"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+  <button class="item" aria-label="Tarefas"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>
+  <button class="item" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg></button>
+  <button class="item" aria-label="Disciplinas"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></button>
+  <button class="item" aria-label="Notificações"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+</nav>
+
+<script>
+/* Ordem: 1º, 2º, 3º, 4º bimestre, Recuperação.
+   Só valores que aparecem nos prints. "Sem nota" = não apareceu. */
+const S="Sem nota";
+const materias=[
+ ["HISTÓRIA",                       [9.5, 9.2, 8.9, 8.1, S]],
+ ["GEOGRAFIA",                      [8.6, 8.6, 9.9, 10, S]],
+ ["CIÊNCIAS",                       [8.1, 10, 10, 9.1, S]],
+ ["EDUCAÇÃO FÍSICA",                [10, 10, 9, 10, S]],
+ ["ARTE",                           [7, 8.4, 8.2, 9.9, S]],
+ ["LÍNGUA ESTR. MODERNA - INGLÊS",  [10, 9.9, 9.6, 10, S]],
+ ["LITERATURA",                     [10, 10, 9.8, 9.7, S]],
+ ["GRAMÁTICA",                      [8.3, 8.9, 8.1, 9.6, S]],
+ ["PRODUÇÃO DE TEXTO",              [8.4, 8.4, 7.9, 9, S]],
+ ["EDUCAÇÃO SOCIOEMOCIONAL",        [10, 10, 10, 10, S]],
+ ["MATEMÁTICA 1",                   [10, 9.7, 9.8, 9.9, S]],
+ ["MATEMÁTICA 2",                   [8.7, 9, 9.1, 8.9, S]]
+];
+const periodos=["1º Bimestre","2º Bimestre","3º Bimestre","4º Bimestre","Recuperação"];
+const seta='<svg viewBox="0 0 7 12" preserveAspectRatio="none"><polyline points="1 1 6 6 1 11"/></svg>';
+const lista=document.getElementById("lista");
+const tela=document.getElementById("tela");
+const dMat=document.getElementById("dMat");
+const dBim=document.getElementById("dBim");
+const dVal=document.getElementById("dVal");
+
+function abrirDetalhe(nome,periodo,nota){
+  dMat.textContent=nome;
+  dBim.textContent=periodo;
+  dVal.textContent=(nota===S)?"-":nota;
+  tela.classList.add("aberta");
+  document.body.classList.add("travado");
+}
+function fechar(){
+  tela.classList.remove("aberta");
+  document.body.classList.remove("travado");
+}
+document.getElementById("volta").onclick=fechar;
+
+materias.forEach(([nome,notas])=>{
+  const s=document.createElement("section");s.className="materia";
+  s.innerHTML='<h2>'+nome+'</h2>';
+  const row=document.createElement("div");row.className="notas";
+  notas.forEach((n,i)=>{
+    const c=document.createElement("div");c.className="cartao";
+    c.innerHTML='<div class="bimestre">'+periodos[i]+'</div>'+
+      '<div class="valor'+(n===S?' sem-nota':'')+'">'+n+'</div>'+
+      '<div class="seta">'+seta+'</div>';
+    c.onclick=()=>abrirDetalhe(nome,periodos[i],n);
+    row.appendChild(c);
+  });
+  s.appendChild(row);lista.appendChild(s);
+});
+document.querySelectorAll(".item").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".item").forEach(x=>x.classList.remove("ativo"));
+  b.classList.add("ativo");
+});
+</script>
+</body>
+</html>
